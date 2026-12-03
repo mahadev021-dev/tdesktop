@@ -11,6 +11,12 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Initialize all submodules properly
+        shell: cmd
+        run: |
+          git submodule sync --recursive
+          git submodule update --init --recursive --force
+
       - name: Setup Visual Studio Native Tools
         uses: ilammy/msvc-dev-cmd@v1
         with:
