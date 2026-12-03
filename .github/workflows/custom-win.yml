@@ -11,22 +11,30 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Setup Visual Studio Native Tools
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
       - name: Prepare dependencies
+        shell: cmd
         run: |
-          cd Telegram/build
-          prepare/win.bat
+          cd Telegram\build
+          prepare\win.bat
 
       - name: Configure project
+        shell: cmd
         env:
           API_ID: ${{ secrets.TDESKTOP_API_ID }}
           API_HASH: ${{ secrets.TDESKTOP_API_HASH }}
         run: |
           cd Telegram
-          configure.bat -D TDESKTOP_API_ID=$env:API_ID -D TDESKTOP_API_HASH=$env:API_HASH
+          configure.bat -D TDESKTOP_API_ID=%API_ID% -D TDESKTOP_API_HASH=%API_HASH%
 
       - name: Build Release x64
+        shell: cmd
         run: |
-          msbuild out/Telegram.sln /p:Configuration=Release /p:Platform=x64 /m
+          msbuild out\Telegram.sln /p:Configuration=Release /p:Platform=x64 /m
 
       - name: Upload Telegram.exe
         uses: actions/upload-artifact@v4
