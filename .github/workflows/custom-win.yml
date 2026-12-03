@@ -47,7 +47,7 @@ jobs:
           cd Telegram
           for /d %%i in ("..\..\Libraries\win64\qt*") do set QT_ROOT=%%~fi
           echo Using Qt at: %QT_ROOT%
-          configure.bat -A x64 -D TDESKTOP_API_ID=%API_ID% -D TDESKTOP_API_HASH=%API_HASH% -D DESKTOP_APP_QT_PATH="%QT_ROOT%" -D CMAKE_PREFIX_PATH="%QT_ROOT%"
+          configure.bat -D TDESKTOP_API_ID=%API_ID% -D TDESKTOP_API_HASH=%API_HASH% -D DESKTOP_APP_QT_PATH="%QT_ROOT%" -D CMAKE_PREFIX_PATH="%QT_ROOT%"
 
       - name: Build Release x64
         shell: cmd
