@@ -1,0 +1,35 @@
+name: Custom Windows Build
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Prepare dependencies
+        run: |
+          cd Telegram/build
+          prepare/win.bat
+
+      - name: Configure project
+        env:
+          API_ID: ${{ secrets.TDESKTOP_API_ID }}
+          API_HASH: ${{ secrets.TDESKTOP_API_HASH }}
+        run: |
+          cd Telegram
+          configure.bat -D TDESKTOP_API_ID=$env:API_ID -D TDESKTOP_API_HASH=$env:API_HASH
+
+      - name: Build Release x64
+        run: |
+          msbuild out/Telegram.sln /p:Configuration=Release /p:Platform=x64 /m
+
+      - name: Upload Telegram.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: Custom-Telegram-Windows
+          path: out/Release/Telegram.exe
