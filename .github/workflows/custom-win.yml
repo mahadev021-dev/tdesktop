@@ -44,7 +44,7 @@ jobs:
         shell: cmd
         run: |
           dir ..\Libraries\win64
-          dir Libraries\win64
+          dir ..\Libraries\win64\Qt-6.12.0
 
       - name: Configure project
         shell: cmd
