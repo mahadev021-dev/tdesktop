@@ -27,9 +27,11 @@ jobs:
         uses: actions/cache@v4
         with:
           path: |
+            Libraries
+            ThirdParty
             ..\Libraries
             ..\ThirdParty
-          key: tdesktop-win-deps-v2
+          key: tdesktop-win-deps-v3
 
       - name: Prepare dependencies
         if: steps.cache-deps.outputs.cache-hit != 'true'
@@ -37,9 +39,12 @@ jobs:
         run: |
           cd Telegram\build
           prepare\win.bat
-          
-          - name: Check Qt files
-  run: dir D:\a\tdesktop\Libraries\win64\qt_6.12.0\lib\cmake\Qt6
+
+      - name: Check Qt directory
+        shell: cmd
+        run: |
+          dir ..\Libraries\win64
+          dir Libraries\win64
 
       - name: Configure project
         shell: cmd
@@ -48,9 +53,7 @@ jobs:
           API_HASH: ${{ secrets.TDESKTOP_API_HASH }}
         run: |
           cd Telegram
-          for /d %%i in ("..\..\Libraries\win64\qt*") do set QT_ROOT=%%~fi
-          echo Using Qt at: %QT_ROOT%
-          configure.bat -D TDESKTOP_API_ID=%API_ID% -D TDESKTOP_API_HASH=%API_HASH% -D DESKTOP_APP_QT_PATH="%QT_ROOT%" -D CMAKE_PREFIX_PATH="%QT_ROOT%"
+          configure.bat -D TDESKTOP_API_ID=%API_ID% -D TDESKTOP_API_HASH=%API_HASH%
 
       - name: Build Release x64
         shell: cmd
