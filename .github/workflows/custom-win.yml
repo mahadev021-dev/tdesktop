@@ -51,10 +51,11 @@ jobs:
         env:
           API_ID: ${{ secrets.TDESKTOP_API_ID }}
           API_HASH: ${{ secrets.TDESKTOP_API_HASH }}
+          CMAKE_GENERATOR: Visual Studio 17 2022
         run: |
           cd Telegram
           set "QT_PATH=%CD%\..\Libraries\win64\Qt-6.12.0"
-          configure.bat -G "Visual Studio 17 2022" -A x64 -D TDESKTOP_API_ID=%API_ID% -D TDESKTOP_API_HASH=%API_HASH% -D CMAKE_PREFIX_PATH="%QT_PATH%" -D QT_DIR="%QT_PATH%\lib\cmake\Qt6"
+          call configure.bat x64 -D TDESKTOP_API_ID=%API_ID% -D TDESKTOP_API_HASH=%API_HASH% -D CMAKE_PREFIX_PATH="%QT_PATH%" -D QT_DIR="%QT_PATH%\lib\cmake\Qt6"
 
       - name: Build Release x64
         shell: cmd
