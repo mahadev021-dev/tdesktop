@@ -6,6 +6,12 @@ jobs:
   build:
     runs-on: windows-2022
     steps:
+      - name: Increase Pagefile Size
+        uses: al-cheb/configure-pagefile-action@v1.4
+        with:
+          minimum-size: 24GB
+          maximum-size: 32GB
+
       - name: Checkout code
         uses: actions/checkout@v4
         with:
@@ -55,15 +61,15 @@ jobs:
         run: |
           cd Telegram
           set "QT_PATH=%CD%\..\Libraries\win64\Qt-6.12.0"
-          call configure.bat x64 -D TDESKTOP_API_ID=%API_ID% -D TDESKTOP_API_HASH=%API_HASH% -D CMAKE_PREFIX_PATH="%QT_PATH%" -D QT_DIR="%QT_PATH%\lib\cmake\Qt6"
+          call configure.bat x64 -D TDESKTOP_API_ID=%API_ID% -D TDESKTOP_API_HASH=%API_HASH% -D CMAKE_PREFIX_PATH="%QT_PATH%" -D QT_DIR="%QT_PATH%\lib\cmake\Qt6" -D CMAKE_CXX_FLAGS="/Zm250"
 
       - name: Build Release x64
         shell: cmd
         run: |
           if exist out\Telegram.sln (
-            msbuild out\Telegram.sln /p:Configuration=Release /p:Platform=x64 /m:2 /p:CL_MPCount=1 /p:PreferredToolArchitecture=x64
+            msbuild out\Telegram.sln /p:Configuration=Release /p:Platform=x64 /m:1 /p:CL_MPCount=2 /p:PreferredToolArchitecture=x64
           ) else (
-            msbuild Telegram\out\Telegram.sln /p:Configuration=Release /p:Platform=x64 /m:2 /p:CL_MPCount=1 /p:PreferredToolArchitecture=x64
+            msbuild Telegram\out\Telegram.sln /p:Configuration=Release /p:Platform=x64 /m:1 /p:CL_MPCount=2 /p:PreferredToolArchitecture=x64
           )
 
       - name: Upload Telegram.exe
