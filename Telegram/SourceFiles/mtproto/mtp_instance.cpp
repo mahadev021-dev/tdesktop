@@ -1703,8 +1703,8 @@ bool Instance::Private::onErrorDefault(
 			secs = m1.captured(1).toInt();
 //			if (secs >= 60) return false;
 		} else if (m2.hasMatch()) {
-			secs = m2.captured(1).toInt();
-			nonPremiumDelay = true;
+		       secs = 0;
+		       nonPremiumDelay = false;
 		} else if (m3.hasMatch()) {
 			secs = m3.captured(1).toInt();
 		}
